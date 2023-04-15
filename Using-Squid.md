@@ -27,6 +27,27 @@
 ### Update and Draw
 
             // gameloop update
-            desktop.Update();
+            Gui.TimeElapsed = Time.DeltaMilliseconds;
+            Gui.SetMouse(Input.MousePoint.X, Input.MousePoint.Y, -Input.MouseWheelDelta);
+            Gui.SetButtons(Input.IsMouseDown(0), Input.IsMouseDown(1));
+
+            keys.Clear();
+
+            foreach (int key in Input.KeysDown)
+            {
+                int scancode = Input.VirtualKeyToScancode(key);
+                keys.Add(new KeyData { Pressed = true, Scancode = scancode, Char = Input.ScancodeToChar(scancode) });
+            }
+
+            foreach (int key in Input.KeysReleased)
+            {
+                int scancode = Input.VirtualKeyToScancode(key);
+                keys.Add(new KeyData { Pressed = false, Scancode = scancode, Char = Input.ScancodeToChar(scancode) });
+            }
+
+            Gui.SetKeyboard(keys.ToArray());
+
+            desktop.Size = new Squid.Point((int)RenderView.Active.Size.X, (int)RenderView.Active.Size.Y);
+
             // gameloop draw
             desktop.Draw();
