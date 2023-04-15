@@ -15,7 +15,7 @@
         public void Dispose() { }
     }
 
-### Initialize Squid with your renderer implementation I
+### Initialize Squid with your renderer implementation
 
             Gui.Renderer = new MyCustomRenderer();
 
