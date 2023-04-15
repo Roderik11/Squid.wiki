@@ -48,6 +48,7 @@
             Gui.SetKeyboard(keys.ToArray());
 
             desktop.Size = new Squid.Point((int)RenderView.Active.Size.X, (int)RenderView.Active.Size.Y);
+            desktop.Update();
 
             // gameloop draw
             desktop.Draw();
