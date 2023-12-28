@@ -52,3 +52,11 @@
 
             // gameloop draw
             desktop.Draw();
+
+### Fonts - How do i draw text?
+
+Squid is unaware of Font loading/rendering/measuring, so the implementation is entirely up to the user.
+There are many tools to generate Font atlases such as: 
+- https://www.angelcode.com/products/bmfont/
+- https://www.codehead.co.uk/cbfg/
+- https://fonts.varg.dev/
