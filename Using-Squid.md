@@ -60,3 +60,5 @@ There are many tools to generate Font atlases such as:
 - https://www.angelcode.com/products/bmfont/
 - https://www.codehead.co.uk/cbfg/
 - https://fonts.varg.dev/
+
+Note: Your GetTextSize implementation does not need to respect linebreaks. The Squid text layout engine breaks text into smaller elements and text measured with GetTextSize is guaranteed to be single line.
